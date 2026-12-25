@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-size-guide/size-chart",
+  "version": "1.0.0",
+  "title": "Size Chart (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Shows the size chart on the page, inside a Size Guide.",
+  "keywords": [
+    "size guide",
+    "sizes"
+  ],
+  "textdomain": "designorbital-size-guide",
+  "ancestor": [
+    "designorbital-size-guide/size-guide"
+  ],
+  "usesContext": [
+    "postId",
+    "postType",
+    "dosg/chartId"
+  ],
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

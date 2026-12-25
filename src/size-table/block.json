@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-size-guide/size-table",
+	"version": "1.0.0",
+	"title": "Size Table (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"description": "A table of sizes that visitors can read in centimeters or inches.",
+	"keywords": [
+		"size chart",
+		"measurements",
+		"cm",
+		"inches"
+	],
+	"textdomain": "designorbital-size-guide",
+	"attributes": {
+		"columns": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"rows": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "array"
+			}
+		},
+		"unit": {
+			"type": "string",
+			"enum": [
+				"cm",
+				"in"
+			],
+			"default": "cm"
+		},
+		"showSwitch": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"styles": [
+		{
+			"name": "default",
+			"label": "Lines",
+			"isDefault": true
+		},
+		{
+			"name": "stripes",
+			"label": "Stripes"
+		},
+		{
+			"name": "grid",
+			"label": "Grid"
+		}
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

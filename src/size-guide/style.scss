@@ -1,0 +1,154 @@
+// Size Guide: no look of its own by default; the theme decides.
+
+.wp-block-designorbital-size-guide-size-guide {
+	box-sizing: border-box;
+
+	// In the editor the last block can be followed by the "Add block" button.
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child,
+	> :nth-last-child(1 of .wp-block) {
+		margin-bottom: 0;
+	}
+
+	.wp-block-icon {
+		flex-shrink: 0;
+	}
+
+	.wp-block-button__link:not([href]) {
+		cursor: pointer;
+	}
+
+	// Text link: the button looks like a link in the text.
+	&.is-style-link .wp-block-button__link {
+		padding: 0;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	// Card: a soft outline in a tint of the text colour. The block's own
+	// border, padding and colour settings win.
+	&.is-style-card {
+		padding: 1.25em;
+		border: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+		border-radius: 12px;
+	}
+}
+
+// The popup sits at the end of the page, so it takes the page's own colours
+// and font.
+.dosg-popup {
+	box-sizing: border-box;
+	width: min(720px, calc(100vw - 32px));
+	max-width: none;
+	max-height: min(85vh, 900px);
+	margin: auto;
+	padding: 0;
+	overflow: hidden;
+	color: inherit;
+	background-color: inherit;
+	border: 0;
+	border-radius: 12px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+	&.has-default-background {
+		color: #1e1e1e;
+		background-color: #fff;
+	}
+
+	&[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.55);
+	}
+
+	&__header {
+		display: flex;
+		flex-shrink: 0;
+		gap: 16px;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16px 24px;
+		border-block-end: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1.25em;
+		line-height: 1.3;
+	}
+
+	&__close {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		margin-inline-end: -10px;
+		padding: 0;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		border-radius: 50%;
+		cursor: pointer;
+
+		&:hover {
+			background: color-mix(in srgb, currentcolor 8%, transparent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -2px;
+		}
+
+		svg {
+			fill: currentcolor;
+		}
+	}
+
+	&__content {
+		padding: 24px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+
+		> :first-child {
+			margin-block-start: 0;
+		}
+
+		> :last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+
+		&[open] {
+			animation: dosg-popup-in 0.2s ease-out;
+		}
+	}
+}
+
+@keyframes dosg-popup-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+// The page behind the popup stays where it is.
+html:has(.dosg-popup[open]) {
+	overflow: hidden;
+}

@@ -1,0 +1,468 @@
+// The admin page: the sidebar, then the screens.
+
+// Only while the page is shown: other content can take its place.
+#wpwrap:has(#dosg-settings) {
+
+	#wpcontent {
+		padding-inline-start: 0;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+
+	// WordPress's own notices, above the page.
+	#wpbody-content > .notice {
+		margin: 16px 20px;
+	}
+}
+
+.dosg-app {
+	display: flex;
+	min-height: calc(100vh - 32px);
+	background: #f6f7f7;
+	font-size: 13px;
+}
+
+/* Sidebar */
+.dosg-app__sidebar {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex: 0 0 232px;
+	flex-direction: column;
+	gap: 16px;
+	height: calc(100vh - 32px);
+	padding: 16px 12px;
+	border-inline-end: 1px solid #e0e0e0;
+	background: #fff;
+	box-sizing: border-box;
+	transition: flex-basis 0.2s;
+
+	nav {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+
+.dosg-app__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.dosg-app__nav-heading {
+	margin: 0 0 4px;
+	padding: 0 10px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.dosg-app__brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.dosg-app__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: 6px;
+	color: #1e1e1e;
+	fill: currentcolor;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&:hover,
+	&:focus {
+		background: rgba(0, 0, 0, 0.05);
+		color: #1e1e1e;
+	}
+
+	&:focus {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -2px;
+		box-shadow: none;
+	}
+
+	&[aria-current="page"] {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+	}
+
+	// The link to another version, set apart from the screens.
+	&.is-upgrade,
+	&.is-upgrade:hover,
+	&.is-upgrade:focus {
+		color: var(--wp-admin-theme-color, #3858e9);
+		font-weight: 600;
+	}
+}
+
+.dosg-app__collapse.components-button {
+	align-self: flex-end;
+}
+
+.dosg-app.is-collapsed {
+
+	.dosg-app__sidebar {
+		flex-basis: 68px;
+	}
+
+	.dosg-app__brand,
+	.dosg-app__nav-heading,
+	.dosg-app__link-label {
+		display: none;
+	}
+
+	.dosg-app__nav-group + .dosg-app__nav-group {
+		padding-top: 12px;
+		border-top: 1px solid #e0e0e0;
+	}
+
+	.dosg-app__collapse.components-button {
+		align-self: center;
+	}
+
+	.dosg-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+/* Screens */
+.dosg-loading {
+	padding: 24px;
+}
+
+.dosg-app__content {
+	flex: 1;
+	min-width: 0;
+	padding: 32px 40px 48px;
+	box-sizing: border-box;
+}
+
+.dosg-app__header {
+	margin-bottom: 24px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 6px 0 0;
+		color: #646970;
+		font-size: 14px;
+	}
+}
+
+// Settings fill the screen, with the preview, if there is one, beside them.
+.dosg-page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+
+	&.has-preview {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+}
+
+.dosg-page__main,
+.dosg-page__side {
+	display: grid;
+	gap: 24px;
+}
+
+.dosg-page__side {
+	position: sticky;
+	top: 56px;
+}
+
+.dosg-card {
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	justify-items: start;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	ol {
+		margin-inline-start: 18px;
+	}
+}
+
+.dosg-card__text {
+	margin-top: -8px;
+	color: #50575e;
+}
+
+.dosg-save {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.dosg-preview {
+	border-color: var(--wp-admin-theme-color);
+
+	> div {
+		width: 100%;
+	}
+}
+
+.dosg-block__note {
+	color: #646970;
+	font-size: 12px;
+}
+
+.dosg-upgrade {
+	margin: 8px 0;
+
+	> h2 {
+		margin: 0;
+		font-size: 18px;
+	}
+
+	> p {
+		margin: 6px 0 16px;
+		color: #646970;
+		font-size: 14px;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	// The description fills the card, so the buttons line up in a row.
+	.dosg-card {
+		grid-template-rows: auto 1fr auto;
+		align-content: stretch;
+		// A soft gradient in the admin color sets these cards apart.
+		border-color: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 18%, #fff);
+		background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 3%, #fff) 45%, color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 10%, #fff));
+	}
+}
+
+// At most two in a row.
+.dosg-upgrade__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(max(280px, 40%), 100%), 1fr));
+	gap: 24px;
+}
+
+.dosg-upgrade__label {
+	display: inline-flex;
+	flex-shrink: 0;
+	gap: 3px;
+	align-items: center;
+	padding: 1px 8px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 35%, #fff);
+	background: #fff;
+	color: var(--wp-admin-theme-color, #3858e9);
+	fill: currentcolor;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.dosg-upgrade__button.components-button {
+	justify-content: center;
+	width: 100%;
+}
+
+@media (max-width: 1280px) {
+
+	.dosg-page.has-preview {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.dosg-page__side {
+		position: static;
+	}
+}
+
+.dosg-welcome {
+
+	h2 {
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 60ch;
+		margin-top: -8px;
+		color: #646970;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+}
+
+.dosg-welcome__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	color: #646970;
+}
+
+.dosg-columns,
+.dosg-help-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+	gap: 24px;
+}
+
+// At most three cards in a row: a fourth column of 26% never fits.
+.dosg-blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(max(280px, 26%), 100%), 1fr));
+	gap: 24px;
+	max-width: 1400px;
+}
+
+// The Dashboard: the main cards, and help in a column beside them.
+.dosg-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+	align-items: start;
+
+	.dosg-help-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.dosg-dashboard__main {
+	display: grid;
+	gap: 24px;
+}
+
+@media (max-width: 1200px) {
+
+	.dosg-dashboard {
+		grid-template-columns: minmax(0, 1fr);
+
+		.dosg-help-cards {
+			grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		}
+	}
+}
+
+.dosg-help-cards h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+
+	svg {
+		flex-shrink: 0;
+		color: var(--wp-admin-theme-color, #3858e9);
+		fill: currentcolor;
+	}
+}
+
+.dosg-block__head {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	min-height: 26px;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.dosg-block__links {
+	display: flex;
+	flex-shrink: 0;
+	gap: 4px;
+	margin: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.dosg-app {
+		min-height: calc(100vh - 46px);
+	}
+
+	// Always compact here, to leave room for the content.
+	.dosg-app .dosg-app__sidebar {
+		top: 46px;
+		flex-basis: 56px;
+		height: calc(100vh - 46px);
+		padding: 12px 8px;
+	}
+
+	.dosg-app .dosg-app__brand,
+	.dosg-app .dosg-app__nav-heading,
+	.dosg-app .dosg-app__link-label,
+	.dosg-app .dosg-app__collapse {
+		display: none;
+	}
+
+	.dosg-app .dosg-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+
+	.dosg-app__content {
+		padding: 20px 16px 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.dosg-app__sidebar,
+	.dosg-app__link {
+		transition: none;
+	}
+}

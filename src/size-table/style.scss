@@ -1,0 +1,118 @@
+// Size Table: tints of the text colour, so it suits light and dark themes.
+
+.wp-block-designorbital-size-guide-size-table {
+	box-sizing: border-box;
+	font-variant-numeric: tabular-nums;
+
+	&[data-unit="cm"] .dosg-in,
+	&[data-unit="in"] .dosg-cm {
+		display: none;
+	}
+
+	.dosg-units {
+		display: flex;
+		width: fit-content;
+		margin-block-end: 0.75em;
+		margin-inline-start: auto;
+		padding: 3px;
+		background: color-mix(in srgb, currentcolor 8%, transparent);
+		border-radius: 999px;
+
+		button {
+			min-width: 44px;
+			min-height: 32px;
+			margin: 0;
+			padding: 0.25em 0.9em;
+			color: inherit;
+			font: inherit;
+			font-size: 0.875em;
+			line-height: 1.4;
+			background: transparent;
+			border: 0;
+			border-radius: 999px;
+			cursor: pointer;
+
+			&[aria-pressed="true"] {
+				font-weight: 600;
+				background: color-mix(in srgb, currentcolor 14%, transparent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid currentcolor;
+				outline-offset: 1px;
+			}
+		}
+	}
+
+	// Wide tables scroll inside their own box.
+	.dosg-table {
+		container-type: inline-size;
+		overflow-x: auto;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	table {
+		width: 100%;
+		margin: 0;
+		border-collapse: collapse;
+	}
+
+	th,
+	td {
+		padding: 0.65em 0.9em;
+		text-align: center;
+		white-space: nowrap;
+		border: 0 solid color-mix(in srgb, currentcolor 18%, transparent);
+		border-block-end-width: 1px;
+	}
+
+	th {
+		font-weight: 600;
+	}
+
+	// Phones and narrow columns: four columns fit without scrolling.
+	@container (max-width: 420px) {
+
+		th,
+		td {
+			padding-inline: 0.35em;
+			font-size: 0.9375em;
+		}
+	}
+
+	th:first-child {
+		text-align: start;
+	}
+
+	thead th {
+		border-block-end-width: 2px;
+	}
+
+	&.is-style-stripes {
+
+		th,
+		td {
+			border-block-end-width: 0;
+		}
+
+		tbody tr:nth-child(odd) {
+			background: color-mix(in srgb, currentcolor 6%, transparent);
+		}
+	}
+
+	&.is-style-grid {
+
+		th,
+		td {
+			border-width: 1px;
+		}
+
+		thead th {
+			background: color-mix(in srgb, currentcolor 6%, transparent);
+		}
+	}
+}

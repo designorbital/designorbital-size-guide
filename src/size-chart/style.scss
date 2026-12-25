@@ -1,0 +1,12 @@
+// Size Chart: the chart's own blocks bring the look.
+
+.wp-block-designorbital-size-guide-size-chart {
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}

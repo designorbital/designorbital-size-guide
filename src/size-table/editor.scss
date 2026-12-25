@@ -1,0 +1,15 @@
+// The switch only shows where it will be; it works on the site.
+.wp-block-designorbital-size-guide-size-table .dosg-units span {
+	min-width: 44px;
+	padding: 0.35em 0.9em;
+	font-size: 0.875em;
+	line-height: 1.4;
+	text-align: center;
+	border-radius: 999px;
+	box-sizing: border-box;
+
+	&[data-is-shown="true"] {
+		font-weight: 600;
+		background: color-mix(in srgb, currentcolor 14%, transparent);
+	}
+}
